@@ -159,6 +159,11 @@ function renderProfileAndFooter(data) {
     photoEl.alt = profile.name;
   }
 
+  const resumeBtn = document.getElementById('home-download-resume');
+  if (resumeBtn && profile.resumeUrl) {
+    resumeBtn.href = profile.resumeUrl;
+  }
+
   const footerSocials = document.getElementById('footer-socials');
   if (footerSocials) {
     footerSocials.textContent = '';

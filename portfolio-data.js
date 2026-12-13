@@ -16,6 +16,7 @@ window.PORTFOLIO_DATA = {
     statusPill: "Active Agent Architect",
     homeBadge: "BIT Mesra AI & ML Scholar",
     photo: "WhatsApp Image 2026-06-01 at 09.48.12.jpeg",
+    resumeUrl: "Yash_Jangid_Resume (3).pdf",
     summary:
       "AI/ML Engineer and Python Developer with hands-on experience building production-ready artificial intelligence systems, agentic pipelines, and scalable back-end integrations. Proficient in LangChain, LangGraph, OpenAI API, Retrieval-Augmented Generation (RAG), LLMs, NLP, prompt engineering, REST APIs, PostgreSQL, and full-stack development. Currently pursuing B.Tech. in Artificial Intelligence and Machine Learning at BIT Mesra.",
     availability:
