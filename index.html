@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yash Jangid | AI/ML Engineer & Python Developer Portfolio</title>
   <meta name="description" content="Portfolio of Yash Jangid, an AI/ML Engineer & Python Developer building stateful agents, RAG pipelines, and full-stack backend integrations. Currently at BIT Mesra.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -125,14 +127,14 @@
             </div>
 
             <div class="chatbot-suggestions">
-              <button class="chatbot-suggest-btn" onclick="sendBentoSuggested('Tell me about the Agentic PDF System')">PDF Agent</button>
-              <button class="chatbot-suggest-btn" onclick="sendBentoSuggested('What are your top technical skills?')">Skills</button>
-              <button class="chatbot-suggest-btn" onclick="sendBentoSuggested('Are you open to remote roles?')">Hiring?</button>
+              <button type="button" class="chatbot-suggest-btn" data-prompt="Tell me about the Agentic PDF System">PDF Agent</button>
+              <button type="button" class="chatbot-suggest-btn" data-prompt="What are your top technical skills?">Skills</button>
+              <button type="button" class="chatbot-suggest-btn" data-prompt="Are you open to remote roles?">Hiring?</button>
             </div>
 
             <div class="chatbot-input-bar">
-              <input type="text" class="chatbot-input" id="bento-chat-input" placeholder="Query Yash AI..." onkeydown="if(event.key === 'Enter') sendBentoUserMsg();">
-              <button class="chatbot-send-btn" onclick="sendBentoUserMsg()">
+              <input type="text" class="chatbot-input" id="bento-chat-input" placeholder="Query Yash AI..." maxlength="500" autocomplete="off">
+              <button type="button" class="chatbot-send-btn" id="bento-chat-send" aria-label="Send message">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
               </button>
             </div>
@@ -165,8 +167,8 @@
               
               <!-- Dashboard Skills Visual vs IDE Code toggle -->
               <div class="skills-toggle-bar">
-                <button class="skills-toggle-btn active" id="btn-skills-visual" onclick="toggleSkillsView('visual')">Visual Dashboard</button>
-                <button class="skills-toggle-btn" id="btn-skills-ide" onclick="toggleSkillsView('ide')">Resume IDE</button>
+                <button type="button" class="skills-toggle-btn active" id="btn-skills-visual" data-view="visual">Visual Dashboard</button>
+                <button type="button" class="skills-toggle-btn" id="btn-skills-ide" data-view="ide">Resume IDE</button>
               </div>
             </div>
             
@@ -247,9 +249,9 @@
             <div id="skills-ide-container" class="skills-ide-wrapper" style="display: none;">
               <div class="ide-header">
                 <div class="ide-tab-bar">
-                  <button class="ide-tab active" id="tab-json" onclick="switchIdeTab('json')">resume.json</button>
-                  <button class="ide-tab" id="tab-py" onclick="switchIdeTab('py')">resume.py</button>
-                  <button class="ide-tab" id="tab-yaml" onclick="switchIdeTab('yaml')">resume.yaml</button>
+                  <button type="button" class="ide-tab active" id="tab-json" data-tab="json">resume.json</button>
+                  <button type="button" class="ide-tab" id="tab-py" data-tab="py">resume.py</button>
+                  <button type="button" class="ide-tab" id="tab-yaml" data-tab="yaml">resume.yaml</button>
                 </div>
                 <span class="ide-status-pill">UTF-8 // python3</span>
               </div>
@@ -341,7 +343,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                   </div>
                   <div class="project-links">
-                    <a href="https://github.com/yashjangid458/project-1-ai-pdf-chatbot-langchain-main" target="_blank" class="project-link-btn" title="View Source">
+                    <a href="https://github.com/yashjangid458/project-1-ai-pdf-chatbot-langchain-main" target="_blank" rel="noopener noreferrer" class="project-link-btn" title="View Source">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                     </a>
                   </div>
@@ -367,7 +369,7 @@
                       <div class="simulator-dot green"></div>
                     </div>
                     <span class="simulator-title">Agentic System Architecture</span>
-                    <button class="simulator-run-btn" onclick="explainPdfSystem()">Explain System</button>
+                    <button type="button" class="simulator-run-btn" id="btn-explain-pdf">Explain System</button>
                   </div>
                   <div class="simulator-logs" id="logs-pdf">> Press "Explain System" to review the architectural pipeline audit...</div>
                 </div>
@@ -380,7 +382,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
                   </div>
                   <div class="project-links">
-                    <a href="https://github.com/yashjangid458/project-2-openai-pr-reviewer-main" target="_blank" class="project-link-btn" title="View Source">
+                    <a href="https://github.com/yashjangid458/project-2-openai-pr-reviewer-main" target="_blank" rel="noopener noreferrer" class="project-link-btn" title="View Source">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                     </a>
                   </div>
@@ -405,7 +407,7 @@
                       <div class="simulator-dot green"></div>
                     </div>
                     <span class="simulator-title">CI/CD Pipeline Architecture</span>
-                    <button class="simulator-run-btn" onclick="explainReviewSystem()">Explain Action</button>
+                    <button type="button" class="simulator-run-btn" id="btn-explain-reviewer">Explain Action</button>
                   </div>
                   <div class="simulator-logs" id="logs-reviewer">> Press "Explain Action" to review the automated verification hooks...</div>
                 </div>
@@ -505,17 +507,18 @@
               </div>
 
               <form id="contact-form" class="contact-form">
+                <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <div class="form-group">
                   <label class="form-label">Full Name</label>
-                  <input type="text" name="name" class="form-input" placeholder="Your Name" required>
+                  <input type="text" name="name" class="form-input" placeholder="Your Name" maxlength="100" required>
                 </div>
                 <div class="form-group">
                   <label class="form-label">Email Address</label>
-                  <input type="email" name="email" class="form-input" placeholder="your@email.com" required>
+                  <input type="email" name="email" class="form-input" placeholder="your@email.com" maxlength="150" required>
                 </div>
                 <div class="form-group">
                   <label class="form-label">Message</label>
-                  <textarea name="message" class="form-input" placeholder="Let's build something stateful..." required></textarea>
+                  <textarea name="message" class="form-input" placeholder="Let's build something stateful..." maxlength="3000" required></textarea>
                 </div>
                 <button type="submit" id="contact-submit-btn" class="btn-primary" style="margin-top: 10px; justify-content: center; width: 100%;">
                   <span id="contact-btn-text">Transmit Message</span>
@@ -541,16 +544,16 @@
   </div>
 
   <!-- Premium Glassmorphic Project Explainer Modal -->
-  <div id="project-modal" class="modal-overlay" onclick="closeProjectModal(event)">
-    <div class="modal-card" onclick="event.stopPropagation()">
+  <div id="project-modal" class="modal-overlay">
+    <div class="modal-card" id="project-modal-card">
       <div class="modal-header">
         <div class="simulator-dots">
-          <div class="simulator-dot red" onclick="closeProjectModal(event)"></div>
+          <div class="simulator-dot red" id="modal-dot-close"></div>
           <div class="simulator-dot yellow"></div>
           <div class="simulator-dot green"></div>
         </div>
         <span class="modal-title" id="modal-project-title">PROJECT SPECS // AUDIT DECK</span>
-        <button class="modal-close-btn" onclick="closeProjectModal(event)">&times;</button>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body" id="modal-project-body">
         <!-- Content will be injected dynamically -->

@@ -8,6 +8,9 @@ function bootstrapPortfolio() {
     { name: 'ParticleBackground', fn: initParticleBackground },
     { name: '3DDeckRouter', fn: init3DDeckRouter },
     { name: '3DTiltEffect', fn: init3DTiltEffect },
+    { name: 'ProjectSimulators', fn: initProjectSimulators },
+    { name: 'ProjectModal', fn: initProjectModal },
+    { name: 'SkillsControls', fn: initSkillsControls },
     { name: 'BentoChatAgent', fn: initBentoChatAgent },
     { name: 'CursorGlow', fn: initCursorGlow },
     { name: 'AudioSynthesizer', fn: initAudioSynthesizer },
@@ -221,13 +224,57 @@ function init3DTiltEffect() {
 let pdfSimRunning = false;
 let reviewerSimRunning = false;
 
+function appendSimulatorLog(logsEl, step) {
+  const p = document.createElement('div');
+  if (step.class) p.className = step.class;
+  const promptSpan = document.createElement('span');
+  promptSpan.className = 'log-prompt';
+  promptSpan.textContent = '>';
+  p.appendChild(promptSpan);
+  p.appendChild(document.createTextNode(` ${step.text}`));
+  logsEl.appendChild(p);
+  logsEl.scrollTop = logsEl.scrollHeight;
+}
+
+function initProjectSimulators() {
+  const pdfBtn = document.getElementById('btn-explain-pdf');
+  const reviewerBtn = document.getElementById('btn-explain-reviewer');
+  if (pdfBtn) pdfBtn.addEventListener('click', window.explainPdfSystem);
+  if (reviewerBtn) reviewerBtn.addEventListener('click', window.explainReviewSystem);
+}
+
+function initProjectModal() {
+  const modal = document.getElementById('project-modal');
+  const modalCard = document.getElementById('project-modal-card');
+  const dotClose = document.getElementById('modal-dot-close');
+  const closeBtn = document.getElementById('modal-close-btn');
+
+  if (modal) {
+    modal.addEventListener('click', window.closeProjectModal);
+  }
+  if (modalCard) {
+    modalCard.addEventListener('click', (event) => event.stopPropagation());
+  }
+  if (dotClose) {
+    dotClose.addEventListener('click', window.closeProjectModal);
+  }
+  if (closeBtn) {
+    closeBtn.addEventListener('click', window.closeProjectModal);
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && modal.classList.contains('active')) {
+      window.closeProjectModal(event);
+    }
+  });
+}
+
 window.explainPdfSystem = function() {
   if (pdfSimRunning) return;
   pdfSimRunning = true;
   
   playClickSFX();
   const logsEl = document.getElementById('logs-pdf');
-  logsEl.innerHTML = '';
+  logsEl.textContent = '';
   
   const steps = [
     { text: '[INIT] Bootstrapping Stateful Multi-Node Agent Ingestion. Source: LlamaParse Parser Engine.', delay: 300 },
@@ -249,11 +296,7 @@ window.explainPdfSystem = function() {
   function executeNext() {
     if (i < steps.length) {
       const step = steps[i];
-      const p = document.createElement('div');
-      if (step.class) p.className = step.class;
-      p.innerHTML = `<span class="log-prompt">></span> ${step.text}`;
-      logsEl.appendChild(p);
-      logsEl.scrollTop = logsEl.scrollHeight;
+      appendSimulatorLog(logsEl, step);
       
       playKeyboardSFX();
       
@@ -303,7 +346,7 @@ window.explainReviewSystem = function() {
   
   playClickSFX();
   const logsEl = document.getElementById('logs-reviewer');
-  logsEl.innerHTML = '';
+  logsEl.textContent = '';
   
   const steps = [
     { text: '[TRIGGER] CI/CD Pipeline listener triggered via GitHub webhook hook: \'pull_request.opened\'.', delay: 300 },
@@ -325,11 +368,7 @@ window.explainReviewSystem = function() {
   function executeNext() {
     if (i < steps.length) {
       const step = steps[i];
-      const p = document.createElement('div');
-      if (step.class) p.className = step.class;
-      p.innerHTML = `<span class="log-prompt">></span> ${step.text}`;
-      logsEl.appendChild(p);
-      logsEl.scrollTop = logsEl.scrollHeight;
+      appendSimulatorLog(logsEl, step);
       
       playKeyboardSFX();
       
@@ -404,7 +443,7 @@ const resumeKnowledge = {
   about: "Yash Jangid is an AI/ML Engineer & Python Developer currently pursuing his B.Tech. in AI & ML at BIT Mesra. He specializes in stateful agentic pipelines, RAG systems (LangGraph/LangChain), vector stores (Supabase/PostgreSQL), and backend engineering. Check his profile: https://github.com/yashjangid458",
   pdf: "The Agentic PDF Analysis System is Yash's flagship LangGraph build. It manages ingestion, parses massive PDFs dynamically via LlamaParse, feeds embeddings into Supabase (PostgreSQL), and uses multi-node routing to answer queries via persistent multi-turn conversations. Check it out on GitHub: https://github.com/yashjangid458/project-1-ai-pdf-chatbot-langchain-main",
   reviewer: "Yash built an AI-Powered GitHub Code Reviewer Action that automatically parses pull request diffs, reviews OOP integrity and typing structures via the OpenAI API, and posts structured feedback. Check it out on GitHub: https://github.com/yashjangid458/project-2-openai-pr-reviewer-main",
-  projects: "Yash has built notable AI systems including:<br>1. **Agentic PDF Analysis System**: A LangGraph stateful multi-node RAG pipeline. Repo: https://github.com/yashjangid458/project-1-ai-pdf-chatbot-langchain-main<br>2. **AI-Powered GitHub Code Reviewer**: An automated CI/CD action reviewing PR diffs securely. Repo: https://github.com/yashjangid458/project-2-openai-pr-reviewer-main<br>Check out his full work at https://github.com/yashjangid458 !",
+  projects: "Yash has built notable AI systems including:\n1. **Agentic PDF Analysis System**: A LangGraph stateful multi-node RAG pipeline. Repo: https://github.com/yashjangid458/project-1-ai-pdf-chatbot-langchain-main\n2. **AI-Powered GitHub Code Reviewer**: An automated CI/CD action reviewing PR diffs securely. Repo: https://github.com/yashjangid458/project-2-openai-pr-reviewer-main\nCheck out his full work at https://github.com/yashjangid458 !",
   skills: "Yash specializes heavily in Python, LangChain, LangGraph, Retrieval-Augmented Generation (RAG), OpenAI API, Vector Databases (Supabase, PostgreSQL), Next.js, and CI/CD pipelines (GitHub Actions).",
   work: "As an Independent AI/ML Developer, Yash architected stateful RAG pipelines, integrated Next.js frontends with Python REST APIs using OOP, and automated codebase audits using custom GitHub Actions backed by the OpenAI SDK.",
   open: "Yes, Yash Jangid is absolutely open to internships, freelance projects, and remote AI/ML Engineer / Python Developer roles. You can contact him at yashjangid458@gmail.com, see his GitHub at https://github.com/yashjangid458 or call +91-7014695677.",
@@ -412,8 +451,39 @@ const resumeKnowledge = {
   default: "I understand! Yash Jangid specializes in stateful AI agents, RAG, and clean Python backend engineering. To collaborate, check his Contact panel, view his GitHub (https://github.com/yashjangid458) or email directly at yashjangid458@gmail.com."
 };
 
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function initBentoChatAgent() {
-  // Silent initializer since Chatbot is now embedded in grid layout
+  const suggestButtons = document.querySelectorAll('.chatbot-suggest-btn');
+  const input = document.getElementById('bento-chat-input');
+  const sendBtn = document.getElementById('bento-chat-send');
+
+  suggestButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const prompt = btn.getAttribute('data-prompt');
+      if (prompt) window.sendBentoSuggested(prompt);
+    });
+  });
+
+  if (input) {
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        window.sendBentoUserMsg();
+      }
+    });
+  }
+
+  if (sendBtn) {
+    sendBtn.addEventListener('click', window.sendBentoUserMsg);
+  }
 }
 
 window.sendBentoSuggested = function(text) {
@@ -442,10 +512,10 @@ window.sendBentoUserMsg = function() {
   
   playClickSFX();
 
-  // Append user message
+  // Append user message safely without HTML parsing
   const userMsg = document.createElement('div');
   userMsg.className = 'bento-msg outgoing';
-  userMsg.innerHTML = `${text}`;
+  userMsg.textContent = text;
   logs.appendChild(userMsg);
   logs.scrollTop = logs.scrollHeight;
   
@@ -482,11 +552,11 @@ window.sendBentoUserMsg = function() {
     let index = 0;
     function typeChar() {
       if (index < responseText.length) {
-        const partialText = responseText.substring(0, index + 1);
+        const partialText = escapeHtml(responseText.substring(0, index + 1));
         aiMsg.innerHTML = partialText
           .replace(/\n/g, '<br>')
           .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-          .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" class="chat-link">$1</a>');
+          .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="chat-link">$1</a>');
         logs.scrollTop = logs.scrollHeight;
         
         playKeyboardSFX();
@@ -551,7 +621,7 @@ function initBootLoader() {
   if (!bootLogs || !bootLoader) return;
   
   // Clear HTML loading placeholder
-  bootLogs.innerHTML = '';
+  bootLogs.textContent = '';
   
   const diagnosticLogs = [
     { text: '>> Diagnostic sequence triggered // Yash AI core initialized', delay: 100 },
@@ -746,6 +816,25 @@ function playKeyboardSFX() {
 /* ==========================================
    9. SKILLS DISPLAY TOGGLE & RESUME IDE TABS
    ========================================== */
+function initSkillsControls() {
+  const toggleButtons = document.querySelectorAll('.skills-toggle-btn');
+  const ideTabs = document.querySelectorAll('.ide-tab');
+
+  toggleButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const view = btn.getAttribute('data-view');
+      if (view) window.toggleSkillsView(view);
+    });
+  });
+
+  ideTabs.forEach(tabBtn => {
+    tabBtn.addEventListener('click', () => {
+      const tab = tabBtn.getAttribute('data-tab');
+      if (tab) window.switchIdeTab(tab);
+    });
+  });
+}
+
 window.toggleSkillsView = function(view) {
   const visualBtn = document.getElementById('btn-skills-visual');
   const ideBtn = document.getElementById('btn-skills-ide');
@@ -819,6 +908,12 @@ function initContactForm() {
     playClickSFX();
     
     const formData = new FormData(form);
+    const honeyValue = formData.get('_honey');
+    if (honeyValue && String(honeyValue).trim() !== '') {
+      btn.disabled = false;
+      btnText.innerText = 'Transmit Message';
+      return;
+    }
     
     fetch('https://formsubmit.co/ajax/8f77df90ad51ac34f65186ec26b8142b', {
       method: 'POST',
@@ -835,6 +930,9 @@ function initContactForm() {
       }
     })
     .then(data => {
+      if (!data || (data.success !== true && data.success !== 'true')) {
+        throw new Error((data && data.message) || 'Form submission rejected by endpoint');
+      }
       statusEl.style.display = 'block';
       statusEl.style.color = '#34d399';
       statusEl.innerText = 'Protocol synchronized. Message transmitted successfully!';
