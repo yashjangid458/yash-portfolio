@@ -151,8 +151,16 @@ header:hover {
   -webkit-text-fill-color: transparent;
 }
 
-.logo-text span {
+.logo-text .logo-name {
+  display: block;
+  font-weight: 700;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+.logo-text #header-subtitle {
   color: var(--secondary);
+  -webkit-text-fill-color: var(--secondary);
   font-weight: 400;
   font-size: 13px;
   display: block;
@@ -713,7 +721,8 @@ nav {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
-  height: 100%;
+  height: auto;
+  align-content: start;
 }
 
 .skills-card {
@@ -1187,6 +1196,68 @@ nav {
   font-family: var(--font-display);
 }
 
+.timeline-group-heading {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  max-width: 900px;
+  margin: 0 auto 14px auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.timeline-group-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(6, 182, 212, 0.35), transparent);
+}
+
+.timeline-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.timeline-metric-pill {
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.28);
+  color: var(--secondary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.coursework-section {
+  max-width: 900px;
+  margin: 8px auto 0 auto;
+  width: 100%;
+}
+
+.coursework-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.coursework-pill {
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  color: var(--text-light);
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
 /* CONTACT BENTO GRID CARD */
 .contact-grid {
   display: grid;
@@ -1524,7 +1595,7 @@ footer {
     font-size: 18px;
   }
 
-  .logo-text span {
+  .logo-text #header-subtitle {
     font-size: 11px;
   }
 
@@ -1794,7 +1865,7 @@ footer {
     font-size: 16px;
   }
 
-  .logo-text span {
+  .logo-text #header-subtitle {
     font-size: 9px;
     letter-spacing: 1.5px;
   }
@@ -2017,4 +2088,12 @@ footer {
   color: var(--primary);
   border-bottom-color: var(--primary);
   text-shadow: 0 0 8px var(--primary-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
